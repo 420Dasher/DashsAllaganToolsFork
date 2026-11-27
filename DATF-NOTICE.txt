@@ -1,0 +1,19 @@
+Dash's Allagan Tools Fork 0.0.1.0
+
+Based on Allagan Tools 15.1.1 by Critical_Impact.
+Modified 2026-11-27 by Dash with AI assistance.
+
+Changes:
+- Independent plugin identity and versioning.
+- Inventory scanner execution timing.
+- Inventory regeneration timing.
+- Inventory event subscriber timing.
+- Framework dispatch timing.
+
+This is a diagnostic release, not a confirmed performance fix.
+
+License: GNU GPL version 3.
+
+Corresponding source:
+https://github.com/420Dasher/DashsAllaganToolsFork/tree/testing
+https://github.com/420Dasher/CriticalCommonLib/tree/testing
