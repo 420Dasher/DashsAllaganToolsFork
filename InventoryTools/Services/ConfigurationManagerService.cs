@@ -48,6 +48,25 @@ namespace InventoryTools.Services
 
         private void OnUpdate(IFramework framework)
         {
+            var datfStart = System.Diagnostics.Stopwatch.GetTimestamp();
+
+            try
+            {
+                DatfOriginalOnUpdate(framework);
+            }
+            finally
+            {
+                var elapsed = System.Diagnostics.Stopwatch
+                    .GetElapsedTime(datfStart).TotalMilliseconds;
+
+                if (elapsed >= 5)
+                    Logger.LogInformation(
+                        $"[DATF-PERF] ConfigUpdate: {elapsed:F2} ms");
+            }
+        }
+
+        private void DatfOriginalOnUpdate(IFramework framework)
+        {
             if (_configurationLoaded)
             {
                 if (Config.IsDirty)
@@ -329,7 +348,23 @@ namespace InventoryTools.Services
 
         public bool SaveInventories(List<InventoryItem> items)
         {
-            return _containerAwareCsvLoader.ToCsvRaw(items, Path.Join(_pluginInterfaceService.ConfigDirectory.FullName, "inventories.csv"));
+            var start = Stopwatch.GetTimestamp();
+
+            try
+            {
+                return _containerAwareCsvLoader.ToCsvRaw(
+                    items,
+                    Path.Join(
+                        _pluginInterfaceService.ConfigDirectory.FullName,
+                        "inventories.csv"));
+            }
+            finally
+            {
+                Logger.LogInformation(
+                    $"[DATF-PERF] InventorySave: " +
+                    $"{Stopwatch.GetElapsedTime(start).TotalMilliseconds:F2} ms, " +
+                    $"Rows={items.Count}");
+            }
         }
 
         public List<InventoryItem> LoadInventoriesFromCsv(out bool success, string? csvPath = null)

@@ -180,6 +180,25 @@ namespace InventoryTools.Lists
 
         private void OnUpdate(IFramework framework)
         {
+            var datfStart = System.Diagnostics.Stopwatch.GetTimestamp();
+
+            try
+            {
+                DatfOriginalOnUpdate(framework);
+            }
+            finally
+            {
+                var elapsed = System.Diagnostics.Stopwatch
+                    .GetElapsedTime(datfStart).TotalMilliseconds;
+
+                if (elapsed >= 5)
+                    Logger.LogInformation(
+                        $"[DATF-PERF] ListUpdate: {elapsed:F2} ms");
+            }
+        }
+
+        private void DatfOriginalOnUpdate(IFramework framework)
+        {
             foreach (var filter in _lists)
             {
                 if (filter.Value.ConfigurationDirty)

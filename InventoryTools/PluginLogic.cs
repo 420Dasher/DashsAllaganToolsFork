@@ -139,6 +139,7 @@ namespace InventoryTools
 
         private void FrameworkOnUpdate(IFramework framework)
         {
+            DatfSampleFrame();
             if (_configuration.AutoSave)
             {
                 if (NextSaveTime == null && _configuration.AutoSaveMinutes != 0)
@@ -225,6 +226,15 @@ namespace InventoryTools
 
         private void InventoryMonitorOnOnInventoryChanged(List<InventoryChange> inventoryChanges, InventoryMonitor.ItemChanges? itemChanges)
         {
+            if (itemChanges != null &&
+                (itemChanges.NewItems.Count > 0 ||
+                 itemChanges.RemovedItems.Count > 0))
+            {
+                DatfBeginWindow(
+                    itemChanges.NewItems.Count,
+                    itemChanges.RemovedItems.Count);
+            }
+
             _logger.LogTrace("PluginLogic: Inventory changed, saving to config.");
             var allItems = _inventoryMonitor.AllItems.ToList();
             _configurationManagerService.SaveInventoriesAsync(allItems);

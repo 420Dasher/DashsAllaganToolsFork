@@ -1,4 +1,4 @@
-Dash's Allagan Tools Fork 0.0.1.0
+Dash's Allagan Tools Fork 0.0.1.1
 
 Based on Allagan Tools 15.1.1 by Critical_Impact.
 Modified 2026-11-27 by Dash with AI assistance.
@@ -17,3 +17,6 @@ License: GNU GPL version 3.
 Corresponding source:
 https://github.com/420Dasher/DashsAllaganToolsFork/tree/testing
 https://github.com/420Dasher/CriticalCommonLib/tree/testing
+
+Version 0.0.1.1 - 2026-11-27
+DEV3: Extended performance diagnostics with rolling framework frame-time measurements, freeze and recovery analysis, garbage collection statistics, allocation tracking, inventory save timing, and deferred list, table and configuration processing timings.
